@@ -1,4 +1,4 @@
-# Render Sub1.Et_*.vtr (openEMS time-domain E-field dump) to image frames, top-down.
+# Render *.Et_*.vtr (openEMS time-domain E-field dump) to image frames, top-down.
 # Uses VTK (python3-vtk9) + numpy only; no ParaView Python needed.
 import glob, sys
 import numpy as np
@@ -6,9 +6,9 @@ import vtk
 from vtk.util.numpy_support import vtk_to_numpy
 
 simdir, outdir = sys.argv[1], sys.argv[2]
-files = sorted(glob.glob(simdir + "/Sub1.Et_*.vtr"))
+files = sorted(glob.glob(simdir + "/*.Et_*.vtr"))
 if not files:
-    sys.exit("no Sub1.Et_*.vtr files in " + simdir + " (run with --dump-et)")
+    sys.exit("no *.Et_*.vtr files in " + simdir + " (run with --dump-et)")
 
 def load(fn):
     r = vtk.vtkXMLRectilinearGridReader()
