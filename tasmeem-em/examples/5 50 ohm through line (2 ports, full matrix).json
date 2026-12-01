@@ -1,0 +1,55 @@
+{
+  "name": "50 ohm through line",
+  "board": {
+    "length": 60.0,
+    "width": 40.0,
+    "thickness": 1.5,
+    "epsR": 4.3,
+    "tanD": 0.025,
+    "ground": true
+  },
+  "freq": {
+    "start": 1.0,
+    "stop": 4.0
+  },
+  "mesh": "normal",
+  "farfield": false,
+  "excite": "all",
+  "shapes": [
+    {
+      "type": "rectangle",
+      "name": "Line",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 60.0,
+      "width": 2.86,
+      "layer": "top"
+    }
+  ],
+  "ports": [
+    {
+      "x": -30.0,
+      "y": 0.0,
+      "width": 2.86,
+      "length": 10.0,
+      "impedance": 50.0,
+      "direction": "+x",
+      "type": "msl"
+    },
+    {
+      "x": 30.0,
+      "y": 0.0,
+      "width": 2.86,
+      "length": 10.0,
+      "impedance": 50.0,
+      "direction": "-x",
+      "type": "msl"
+    }
+  ],
+  "airbox_auto": true,
+  "airbox": [
+    180.0,
+    180.0,
+    140.0
+  ]
+}

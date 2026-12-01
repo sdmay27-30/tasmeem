@@ -1,0 +1,73 @@
+{
+  "name": "Stub notch filter 3.7 GHz",
+  "board": {
+    "length": 100.0,
+    "width": 30.0,
+    "thickness": 0.254,
+    "epsR": 3.66,
+    "tanD": 0.0,
+    "ground": true
+  },
+  "airbox": [
+    180.0,
+    180.0,
+    100.0
+  ],
+  "airbox_auto": true,
+  "freq": {
+    "start": 0.175,
+    "stop": 7.0
+  },
+  "mesh": "fine",
+  "shapes": [
+    {
+      "type": "rectangle",
+      "name": "PEC 1",
+      "layer": "top",
+      "x": 0.0,
+      "y": 0.3,
+      "length": 0.6,
+      "width": 12.0
+    },
+    {
+      "type": "rectangle",
+      "name": "Port 1 line",
+      "layer": "top",
+      "x": -25.0,
+      "y": -6.0,
+      "length": 50.0,
+      "width": 0.6
+    },
+    {
+      "type": "rectangle",
+      "name": "Port 2 line",
+      "layer": "top",
+      "x": 25.0,
+      "y": -6.0,
+      "length": 50.0,
+      "width": 0.6
+    }
+  ],
+  "ports": [
+    {
+      "x": -50.0,
+      "y": -6.0,
+      "width": 0.6,
+      "length": 50.0,
+      "impedance": 50.0,
+      "direction": "+x",
+      "type": "msl"
+    },
+    {
+      "x": 50.0,
+      "y": -6.0,
+      "width": 0.6,
+      "length": 50.0,
+      "impedance": 50.0,
+      "direction": "-x",
+      "type": "msl"
+    }
+  ],
+  "excite": 1,
+  "farfield": false
+}

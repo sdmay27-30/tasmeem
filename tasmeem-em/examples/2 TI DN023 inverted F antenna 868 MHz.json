@@ -1,0 +1,226 @@
+{
+  "name": "TI DN023 inverted F antenna, L6 9 mm",
+  "board": {
+    "length": 45.0,
+    "width": 52.0,
+    "thickness": 0.8,
+    "epsR": 4.3,
+    "tanD": 0.025,
+    "ground": false
+  },
+  "airbox": [
+    400.0,
+    400.0,
+    420.0
+  ],
+  "freq": {
+    "start": 0.7,
+    "stop": 1.0
+  },
+  "mesh": "normal",
+  "shapes": [
+    {
+      "type": "rectangle",
+      "name": "Bottom ground",
+      "x": 0.0,
+      "y": -10.5,
+      "length": 45.0,
+      "width": 31.0,
+      "layer": "bottom"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top ground left",
+      "x": -19.5,
+      "y": -10.5,
+      "length": 6.0,
+      "width": 31.0,
+      "layer": "through"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top ground right",
+      "x": 5.0,
+      "y": -10.5,
+      "length": 35.0,
+      "width": 31.0,
+      "layer": "through"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top ground under notch",
+      "x": -14.5,
+      "y": -13.0,
+      "length": 4.0,
+      "width": 26.0,
+      "layer": "through"
+    },
+    {
+      "type": "rectangle",
+      "name": "Feed stub",
+      "x": -14.75,
+      "y": 3.0,
+      "length": 1.5,
+      "width": 4.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Short leg",
+      "x": -21.0,
+      "y": 15.0,
+      "length": 1.0,
+      "width": 20.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top arm 1",
+      "x": -15.0,
+      "y": 24.5,
+      "length": 13.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Feed leg",
+      "x": -14.5,
+      "y": 14.5,
+      "length": 2.0,
+      "width": 19.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 1 down",
+      "x": -9.0,
+      "y": 18.5,
+      "length": 1.0,
+      "width": 11.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 1 bottom",
+      "x": -6.5,
+      "y": 13.5,
+      "length": 6.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 1 up",
+      "x": -4.0,
+      "y": 19.0,
+      "length": 1.0,
+      "width": 10.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top arm 2",
+      "x": -1.5,
+      "y": 24.5,
+      "length": 6.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 2 down",
+      "x": 1.0,
+      "y": 18.5,
+      "length": 1.0,
+      "width": 11.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 2 bottom",
+      "x": 3.5,
+      "y": 13.5,
+      "length": 6.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 2 up",
+      "x": 6.0,
+      "y": 19.0,
+      "length": 1.0,
+      "width": 10.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top arm 3",
+      "x": 8.5,
+      "y": 24.5,
+      "length": 6.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 3 down",
+      "x": 11.0,
+      "y": 18.5,
+      "length": 1.0,
+      "width": 11.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 3 bottom",
+      "x": 13.5,
+      "y": 13.5,
+      "length": 6.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Meander 3 up",
+      "x": 16.0,
+      "y": 19.0,
+      "length": 1.0,
+      "width": 10.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Top arm 4",
+      "x": 18.5,
+      "y": 24.5,
+      "length": 6.0,
+      "width": 1.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "End leg L6",
+      "x": 21.0,
+      "y": 20.0,
+      "length": 1.0,
+      "width": 8.0,
+      "layer": "top"
+    }
+  ],
+  "ports": [
+    {
+      "x": -14.75,
+      "y": 1.0,
+      "width": 1.5,
+      "length": 1.0,
+      "impedance": 50.0,
+      "direction": "+y",
+      "type": "lumped"
+    }
+  ],
+  "excite": 1,
+  "farfield": true,
+  "airbox_auto": true
+}

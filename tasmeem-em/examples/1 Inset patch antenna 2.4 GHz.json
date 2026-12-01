@@ -1,0 +1,73 @@
+{
+  "name": "Inset patch antenna 2.4 GHz",
+  "board": {
+    "length": 59.0,
+    "width": 76.0,
+    "thickness": 1.5,
+    "epsR": 4.3,
+    "tanD": 0.025,
+    "ground": true
+  },
+  "airbox": [
+    200.0,
+    200.0,
+    150.0
+  ],
+  "freq": {
+    "start": 2.2,
+    "stop": 2.6
+  },
+  "mesh": "normal",
+  "shapes": [
+    {
+      "type": "rectangle",
+      "name": "Patch body",
+      "x": -4.5,
+      "y": 0.0,
+      "length": 20.5,
+      "width": 38.0,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Patch side (top)",
+      "x": 10.25,
+      "y": 10.585,
+      "length": 9.0,
+      "width": 16.83,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Patch side (bottom)",
+      "x": 10.25,
+      "y": -10.585,
+      "length": 9.0,
+      "width": 16.83,
+      "layer": "top"
+    },
+    {
+      "type": "rectangle",
+      "name": "Feed line",
+      "x": 17.625,
+      "y": 0.0,
+      "length": 23.75,
+      "width": 2.86,
+      "layer": "top"
+    }
+  ],
+  "ports": [
+    {
+      "x": 29.5,
+      "y": 0.0,
+      "width": 2.86,
+      "length": 10.0,
+      "impedance": 50.0,
+      "direction": "-x",
+      "type": "msl"
+    }
+  ],
+  "excite": 1,
+  "farfield": true,
+  "airbox_auto": true
+}
