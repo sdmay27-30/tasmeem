@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=RF Demo (far field + E-field)
+Comment=Run an RF Layout openEMS script and watch the 3D far-field and E-field animations
+Exec=/usr/bin/python3 /usr/local/share/tasmeem/rf_demo_gui.py
+Icon=applications-science
+Path=/home/tasmeem/work
+Terminal=false
+Categories=Education;

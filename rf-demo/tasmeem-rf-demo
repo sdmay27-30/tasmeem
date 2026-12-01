@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# tasmeem-rf-demo: run an RF Layout openEMS script (.m) and make the demo outputs
+#   <name>_result/<name>-ff-3d-vm.gif       3D far-field animation
+#   <name>_result/<name>-paraview-et.gif    time-domain E-field animation
+# Usage: tasmeem-rf-demo lpf.m [frames]
+set -e
+SCRIPT="${1:?usage: tasmeem-rf-demo FILE.m [frames]}"
+FRAMES="${2:-20}"
+DIR="$(cd "$(dirname "$SCRIPT")" && pwd)"
+NAME="$(basename "$SCRIPT" .m)"
+cd "$DIR"
+export DISPLAY="${DISPLAY:-:1}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/runtime-$USER}"; mkdir -p "$XDG_RUNTIME_DIR"
+
+# Far-field values from small excitations are ~1e-14 V/m and Octave cannot draw them,
+# so run a copy that scales each frame to its directivity before plotting.
+sed -e '1i set(0, "DefaultFigureVisible", "off");' \
+    -e '/^plotFF3D_frames(nf2ff_3d/i for kk=1:numel(nf2ff_3d.freq); nf2ff_3d.E_norm{kk} = nf2ff_3d.E_norm{kk} / max(nf2ff_3d.E_norm{kk}(:)) * nf2ff_3d.Dmax(kk); end' \
+    "$SCRIPT" > ".${NAME}_demo.m"
+
+echo "[1/3] Simulating and making the far-field GIF (a few minutes)..."
+# Hide the still plots: draw them on a private invisible screen when xvfb is available.
+RUN=(); command -v xvfb-run >/dev/null 2>&1 && RUN=(xvfb-run -a -s "-screen 0 1280x1024x24")
+LOG="${NAME}_demo.log"; STAMP=".${NAME}_demo.stamp"; : > "$LOG"; touch "$STAMP"
+"${RUN[@]}" stdbuf -oL -eL octave ".${NAME}_demo.m" --batch --no-gui --nf2ff --nf2ff-3d \
+    --nf2ff-frames "$FRAMES" --nf2ff-anglestep 10 --dump-et --dump-ht > "$LOG" 2>&1 &
+OPID=$!
+
+# Real progress: 0-3% mesh, 3-70% FDTD (its energy falls toward -50 dB when it is done),
+# 70-88% far-field frames (counted as their image files appear).
+LAST=1
+while kill -0 "$OPID" 2>/dev/null; do
+    P=1
+    if grep -q "Running FDTD" "$LOG" 2>/dev/null; then
+        DB=$(tail -n 100 "$LOG" | grep -o 'Energy:.*' | tail -1 | grep -o '[0-9.]*dB' | tr -d 'dB')
+        P=$(awk -v d="${DB:-0}" 'BEGIN{ if (d>50) d=50; printf "%d", 3 + 67*d/50 }')
+        N=$(find . -maxdepth 3 -name '*ff-3d*@*' -newer "$STAMP" 2>/dev/null | wc -l)
+        if [ "$N" -gt 0 ]; then
+            P=$(awk -v n="$N" -v f="$FRAMES" 'BEGIN{ if (n>f) n=f; printf "%d", 70 + 18*n/f }')
+        fi
+    fi
+    [ "$P" -gt "$LAST" ] && LAST=$P
+    echo "PROGRESS $LAST"
+    sleep 2
+done
+wait "$OPID" || { echo "Simulation failed, see $DIR/$LOG"; exit 1; }
+rm -f ".${NAME}_demo.m" "$STAMP"
+echo "PROGRESS 88"
+
+echo "[2/3] Rendering the E-field frames..."
+FR="${NAME}_result/et_frames"; rm -rf "$FR"; mkdir -p "$FR"
+/usr/bin/python3 /usr/local/share/tasmeem/pv_et.py "${NAME}_simulation" "$FR"
+
+echo "[3/3] Building the E-field GIF..."
+echo "PROGRESS 96"
+convert -delay 4 -loop 0 -filter Point -resize 900x "$FR"/et.*.ppm "${NAME}_result/${NAME}-paraview-et.gif"
+rm -rf "$FR"
+echo "PROGRESS 100"
+
+echo "Done. Open these in a browser:"
+ls -1 "${NAME}_result/${NAME}-ff-3d-vm.gif" "${NAME}_result/${NAME}-paraview-et.gif"

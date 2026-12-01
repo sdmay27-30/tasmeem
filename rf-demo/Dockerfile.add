@@ -1,0 +1,13 @@
+# ===== Part A: put this block BEFORE the line "USER tasmeem" (it needs root) =====
+# ---------------- RF demo tools (added in step 8) ----------------
+# ImageMagick builds the animated GIFs; python3-vtk9 (already installed) renders the E-field frames, so ParaView is optional.
+# Own layer near the end so earlier layers stay cached.
+RUN apt-get update && apt-get install -y --no-install-recommends imagemagick paraview xvfb \
+    && rm -rf /var/lib/apt/lists/*
+# Command line: tasmeem-rf-demo lpf.m    Window: the "RF Demo" desktop button.
+COPY tasmeem-rf-demo /usr/local/bin/tasmeem-rf-demo
+COPY pv_et.py rf_demo_gui.py /usr/local/share/tasmeem/
+RUN chmod +x /usr/local/bin/tasmeem-rf-demo /usr/local/share/tasmeem/rf_demo_gui.py
+
+# ===== Part B: add RF-Demo.desktop to the existing desktop-buttons COPY line =====
+# COPY --chown=tasmeem:tasmeem Qucs-S.desktop ... Verilator-GUI.desktop RF-Demo.desktop /home/tasmeem/Desktop/
