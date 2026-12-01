@@ -4,6 +4,7 @@
 # Step 4: add the font Octave needs to draw plots.
 # Step 5: add the TASMEEM EM Simulator app (point-and-click openEMS front end, Python).
 # Step 6: add Verilator (Verilog simulation) and the Verilator GUI.
+# Step 7: add the RF Demo (far-field and E-field animations from an RF Layout .m script).
 # ---------------- Stage 1: build Qucs-RFlayout (kept out of the final image) ----------------
 # Qucs-RFlayout turns a Qucs-S microstrip schematic into a KiCad layout or an openEMS script.
 # It needs LaTeX and the Lato font only while compiling, so it is built in its own stage and only
@@ -135,6 +136,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends verilator pytho
  && rm -rf /var/lib/apt/lists/*
 # ------------------------------------------------------------
 
+# ---------------- RF Demo (added in step 7) ----------------
+# One-click animations for a script exported by Qucs-RFlayout: 3D far field and time-domain E-field.
+# ImageMagick builds the GIFs, xvfb hides the still plots, python3-vtk9 (installed with openEMS)
+# renders the E-field frames. Own layer near the end so earlier layers stay cached.
+RUN apt-get update && apt-get install -y --no-install-recommends imagemagick paraview xvfb \
+ && rm -rf /var/lib/apt/lists/*
+# Command line: tasmeem-rf-demo lpf.m    Window: the "RF Demo" desktop button.
+COPY rf-demo/tasmeem-rf-demo /usr/local/bin/tasmeem-rf-demo
+COPY rf-demo/pv_et.py rf-demo/rf_demo_gui.py /usr/local/share/tasmeem/
+RUN chmod +x /usr/local/bin/tasmeem-rf-demo /usr/local/share/tasmeem/rf_demo_gui.py
+# ------------------------------------------------------------
+
 # Non-root user, home folder doubles as the shared workspace.
 # Ubuntu 24.04 already has a user at ID 1000 ("ubuntu"). Replace it so the app user gets ID 1000,
 # which matches the first user on most Linux computers (needed to write to the shared work folder).
@@ -154,7 +167,7 @@ COPY --chown=tasmeem:tasmeem examples/ /home/tasmeem/examples/
 COPY --chown=tasmeem:tasmeem vgui/ /home/tasmeem/vgui/
 
 # Launcher buttons on the desktop, one per tool.
-COPY --chown=tasmeem:tasmeem Qucs-S.desktop openEMS-Octave.desktop TASMEEM-EM.desktop AppCSXCAD.desktop KiCad.desktop Verilator-GUI.desktop /home/tasmeem/Desktop/
+COPY --chown=tasmeem:tasmeem Qucs-S.desktop openEMS-Octave.desktop TASMEEM-EM.desktop AppCSXCAD.desktop KiCad.desktop Verilator-GUI.desktop rf-demo/RF-Demo.desktop /home/tasmeem/Desktop/
 RUN chmod +x /home/tasmeem/Desktop/*.desktop
 
 COPY --chown=tasmeem:tasmeem start.sh /home/tasmeem/start.sh

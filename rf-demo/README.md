@@ -1,45 +1,23 @@
-# Integer Overflow Explorer
+# RF Demo (far-field and E-field animations)
 
-An interactive browser-based visualization built for SE/CprE 4210: 
-Software Analysis and Verification for Safety and Security at Iowa 
-State University.
+One-click version of the Qucs-RFlayout demo animations, inside the TASMEEM image.
 
-## Live Demo
+Double-click **RF Demo** on the desktop, pick the openEMS script (`.m`) that Qucs-RFlayout exported,
+click **Run demo**. After a few minutes both animations play in the window and are saved next to the script:
 
-[View it live on Netlify](YOUR_NETLIFY_LINK_HERE)
+- `NAME_result/NAME-ff-3d-vm.gif`: 3D far field, 20 MHz to 5 GHz
+- `NAME_result/NAME-paraview-et.gif`: E-field in time, seen from the top
 
-## What it does
+Command line: `tasmeem-rf-demo ~/work/lpf.m [frames]`
 
-This tool helps learners understand integer overflow by letting you 
-interact with fixed-width integer values in real time. You can type 
-any number, drag a slider, switch between 8, 16, and 32-bit widths, 
-and toggle between signed and unsigned to see exactly how the value 
-wraps around when it exceeds its boundary.
+Files
+- `tasmeem-rf-demo`: wrapper (Octave + openEMS, then frames, then GIFs; prints `PROGRESS n` for the window)
+- `rf_demo_gui.py`: the window (PyQt5)
+- `pv_et.py`: turns the openEMS E-field dumps (`*.Et_*.vtr`) into frames using VTK
+- `RF-Demo.desktop`: desktop icon
+- `Dockerfile.add`: the lines that were added to the main Dockerfile (kept for reference)
 
-Features:
-- Live binary representation that updates bit by bit as you type
-- Capacity meter that fills and turns red as you approach overflow
-- Overflow event history log that tracks every wrap-around you trigger
-- Signed vs unsigned comparison mode
-- References the Ariane 5 rocket failure as a real-world example
-
-## How to run it
-
-Just open index.html in any modern browser. No dependencies, no build 
-step, no install needed.
-
-## Built with
-
-HTML, CSS, and vanilla JavaScript. Deployed on Netlify.
-
-## Team
-
-- Mekhi San (sanm20)
-- Ash Bhuiyan (mbhuiyan)
-- Aaron Dais (dais0006)
-- Luke Olsen (ltolsen)
-
-## Course
-
-SE/CprE 4210 — Iowa State University, Fall 2026  
-Instructor: Ahmed Tamrawi
+Notes
+- The far-field plot is scaled to directivity because the raw fields are about 1e-14 V/m; the title still says V/m.
+- pv_et.py must run with `/usr/bin/python3` (the openEMS venv python has no vtk).
+- Built into the v8 image.

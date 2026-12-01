@@ -64,6 +64,23 @@ The **openEMS (Octave)** icon on the desktop opens the Octave window, which is u
 
 ![The Octave window showing the work folder](../images/octave-window.png)
 
+## Optional: animated far field and E-field
+
+The **RF Demo** icon on the desktop turns the same `.m` script into two animations, with no commands to type.
+
+1. Double-click **RF Demo (far field + E-field)** on the desktop.
+2. Click **Browse...** and pick the `.m` file that RF Layout wrote (for example `lpf.m` in your work folder), then click **Run demo**.
+3. Wait a few minutes. The bar shows progress, and both animations play in the window when it finishes.
+
+Two GIFs are saved next to the script, in the `NAME_result` folder:
+
+- `NAME-ff-3d-vm.gif`: the 3D far field, from 20 MHz to 5 GHz.
+- `NAME-paraview-et.gif`: the electric field in time, seen from the top of the board.
+
+From a terminal the same thing is `tasmeem-rf-demo lpf.m`. It works with any substrate name, not only the default one.
+
+Note: the far-field plot is scaled to directivity because the raw field values are tiny. The title still says V/m.
+
 ## Compare with Qucs-S
 
 Put the S21 plot from Qucs-S next to the openEMS S21 plot. They should have the same overall shape. Small differences are normal, because openEMS includes things Qucs-S does not, such as the exact shapes of corners and gaps.
@@ -91,6 +108,6 @@ qucsrflayout -i schematic.sch -o output-folder -f .kicad_pcb
 
 ## Related tools
 
-The TASMEEM EM Simulator can run similar simulations without scripts. A translator from RF Layout scripts to the EM Simulator is planned.
+The TASMEEM EM Simulator can run similar simulations without scripts. It can also open the `.m` file that RF Layout wrote: choose **Import openEMS Octave script (.m)...** (Ctrl+I), then under **Driven port** choose **All ports (full S-matrix, 2 runs)** to get all four S-parameters from a 2-port filter.
 
 More detail is on the [Qucs-RFlayout project page](https://github.com/thomaslepoix/Qucs-RFlayout). It is open source (GPL-3.0).
