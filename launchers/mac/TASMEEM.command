@@ -1,7 +1,7 @@
 #!/bin/bash
 # TASMEEM launcher for Mac. Double-click to start.
 cd "$(dirname "$0")/../.." || exit 1   # repo root (Dockerfile lives here)
-IMAGE=ghcr.io/sdmay27-30/tasmeem:v7   # v7 = v6 plus KiCad and the Verilator GUI
+IMAGE=ghcr.io/sdmay27-30/tasmeem:v8   # v8 = v7 plus the RF Demo and EM Simulator v1.5
 echo
 echo " TASMEEM launcher"
 echo " ----------------"
