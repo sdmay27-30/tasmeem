@@ -1,0 +1,109 @@
+{
+  "name": "Lowpass filter 1.5 GHz",
+  "board": {
+    "length": 66.7,
+    "width": 36.5,
+    "thickness": 0.8,
+    "epsR": 4.2,
+    "tanD": 0.035,
+    "ground": true
+  },
+  "airbox": [
+    140.638,
+    110.438,
+    135.012
+  ],
+  "airbox_auto": false,
+  "freq": {
+    "start": 0.02,
+    "stop": 5.0
+  },
+  "mesh": "normal",
+  "shapes": [
+    {
+      "type": "rectangle",
+      "name": "MS1",
+      "layer": "top",
+      "x": -23.0,
+      "y": 0.0,
+      "length": 4.5,
+      "width": 0.5
+    },
+    {
+      "type": "rectangle",
+      "name": "MS2",
+      "layer": "top",
+      "x": -20.0,
+      "y": 0.0,
+      "length": 1.5,
+      "width": 20.5
+    },
+    {
+      "type": "rectangle",
+      "name": "MS3",
+      "layer": "top",
+      "x": -10.25,
+      "y": 0.0,
+      "length": 18.0,
+      "width": 0.5
+    },
+    {
+      "type": "rectangle",
+      "name": "MS4",
+      "layer": "top",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 2.5,
+      "width": 20.5
+    },
+    {
+      "type": "rectangle",
+      "name": "MS5",
+      "layer": "top",
+      "x": 10.25,
+      "y": 0.0,
+      "length": 18.0,
+      "width": 0.5
+    },
+    {
+      "type": "rectangle",
+      "name": "MS6",
+      "layer": "top",
+      "x": 20.0,
+      "y": 0.0,
+      "length": 1.5,
+      "width": 20.5
+    },
+    {
+      "type": "rectangle",
+      "name": "MS7",
+      "layer": "top",
+      "x": 23.0,
+      "y": 0.0,
+      "length": 4.5,
+      "width": 0.5
+    }
+  ],
+  "ports": [
+    {
+      "x": -25.25,
+      "y": 0.0,
+      "width": 0.5,
+      "length": 0.5,
+      "impedance": 50.0,
+      "direction": "+x",
+      "type": "lumped"
+    },
+    {
+      "x": 25.25,
+      "y": 0.0,
+      "width": 0.5,
+      "length": 0.5,
+      "impedance": 50.0,
+      "direction": "-x",
+      "type": "lumped"
+    }
+  ],
+  "excite": 1,
+  "farfield": false
+}
